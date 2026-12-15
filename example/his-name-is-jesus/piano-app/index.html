@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>祂名叫耶稣 · 钢琴伴奏</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loading" class="loading">
+    <div class="loading-box">
+      <div class="loading-title">正在加载三角钢琴采样…</div>
+      <div class="bar"><div id="loadBar"></div></div>
+    </div>
+  </div>
+
+  <header class="top">
+    <div>
+      <h1>祂名叫耶稣 <span>His Name Is Jesus</span></h1>
+      <p class="meta">Michael Anderson · 原调 降B大调 · 4/4 · 原速 ♩=120 · 钢琴伴奏</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card player">
+      <div class="now">
+        <div>
+          <div class="now-measure" id="nowMeasure">第 1 小节</div>
+          <div class="now-sub" id="nowSub">前奏 · 第 1 遍</div>
+        </div>
+        <div class="now-time"><span id="timeCur">0:00</span> / <span id="timeTotal">0:00</span></div>
+      </div>
+
+      <div class="score-head">
+        <div class="seg" id="viewSeg">
+          <button data-view="staff">五线谱</button>
+          <button data-view="jianpu">简谱</button>
+          <button data-view="both" class="on">对照</button>
+        </div>
+        <div class="seg part-seg" id="partSeg" title="简谱显示哪些声部">
+          <button data-part="S" class="on">S</button>
+          <button data-part="T" class="on">T</button>
+          <button data-part="B" class="on">B</button>
+        </div>
+        <span class="score-hint" id="scoreHint">点击或拖动红色竖线 / 点击简谱音符，选择从哪里开始伴奏</span>
+        <label class="toggle"><input type="checkbox" id="optFollow" checked /> 自动翻页</label>
+      </div>
+      <div class="score-panes view-both" id="scorePanes">
+        <div class="score-view" id="scoreView"></div>
+        <div class="jp-view" id="jpView"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="strip" id="strip"></div>
+        <div class="loop-mark" id="loopMark"></div>
+        <input type="range" id="seek" min="0" max="82" step="1" value="0" aria-label="播放进度（小节）" />
+        <div class="seek-tip" id="seekTip"></div>
+      </div>
+
+      <div class="transport">
+        <button class="btn ghost" id="btnHome" title="回到开头">⏮</button>
+        <button class="btn ghost" id="btnPrev" title="上一小节 (←)">◀</button>
+        <button class="btn play" id="btnPlay" title="播放 / 暂停 (空格)">▶</button>
+        <button class="btn ghost" id="btnNext" title="下一小节 (→)">▶</button>
+        <button class="btn ghost" id="btnStop" title="停止并回到起点">■</button>
+      </div>
+
+      <div class="keyboard" id="keyboard"></div>
+    </section>
+
+    <div class="cols">
+      <section class="card">
+        <h2>速度</h2>
+        <div class="bpm-row">
+          <button class="btn small" id="bpmMinus">−5</button>
+          <div class="bpm"><span id="bpmVal">120</span><small>BPM</small></div>
+          <button class="btn small" id="bpmPlus">+5</button>
+        </div>
+        <input type="range" id="bpm" min="40" max="180" step="1" value="120" aria-label="速度" />
+        <div class="pct" id="bpmPct">原速 100%</div>
+        <div class="chips" id="bpmChips">
+          <button data-bpm="60">60</button>
+          <button data-bpm="80">80</button>
+          <button data-bpm="100">100</button>
+          <button data-bpm="120">原速 120</button>
+          <button data-bpm="132">132</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>调性</h2>
+        <div class="bpm-row">
+          <button class="btn small" id="keyMinus" title="降半音">♭ −1</button>
+          <div class="bpm"><span id="keyVal">A</span><small id="keyCn">A 大调</small></div>
+          <button class="btn small" id="keyPlus" title="升半音">♯ +1</button>
+        </div>
+        <input type="range" id="key" min="-6" max="5" step="1" value="-1" aria-label="移调（半音）" />
+        <div class="pct" id="keyPct">比原调（降B）低 1 个半音</div>
+        <div class="chips" id="keyChips"></div>
+      </section>
+
+      <section class="card">
+        <h2>声音</h2>
+        <label class="toggle"><input type="checkbox" id="optRepeat" checked /> 按谱反复（一房子、二房子）</label>
+        <label class="toggle"><input type="checkbox" id="optPedal" checked /> 延音踏板</label>
+        <label class="toggle"><input type="checkbox" id="optHuman" checked /> 真人演奏感（力度、时值微差）</label>
+        <label class="toggle"><input type="checkbox" id="optCount" /> 开始前预备 4 拍</label>
+        <div class="slider-row"><span>混响</span><input type="range" id="optReverb" min="0" max="0.6" step="0.01" value="0.25" /></div>
+        <div class="slider-row"><span>总音量</span><input type="range" id="optVolume" min="0" max="1.2" step="0.01" value="0.85" /></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>弹奏主旋律 · 各声部音量</h2>
+        <span class="hint">勾选后钢琴会把该声部的旋律一起弹出来，方便排练</span>
+      </div>
+      <div class="mixer">
+        <div class="mix-row">
+          <label class="toggle"><input type="checkbox" id="mixPianoOn" checked /> 钢琴伴奏</label>
+          <input type="range" id="mixPiano" min="0" max="1.5" step="0.05" value="1" />
+          <b id="mixPianoVal">100%</b>
+        </div>
+        <div class="mix-row">
+          <label class="toggle"><input type="checkbox" class="optVoice" value="S" /> S 女高音旋律</label>
+          <input type="range" class="mixVoice" data-part="S" min="0" max="2" step="0.05" value="1" />
+          <b data-val="S">100%</b>
+        </div>
+        <div class="mix-row">
+          <label class="toggle"><input type="checkbox" class="optVoice" value="T" /> T 男高音旋律</label>
+          <input type="range" class="mixVoice" data-part="T" min="0" max="2" step="0.05" value="1" />
+          <b data-val="T">100%</b>
+        </div>
+        <div class="mix-row">
+          <label class="toggle"><input type="checkbox" class="optVoice" value="B" /> B 男低音旋律</label>
+          <input type="range" class="mixVoice" data-part="B" min="0" max="2" step="0.05" value="1" />
+          <b data-val="B">100%</b>
+        </div>
+      </div>
+      <p class="hint">导出 WAV / MP3 / MIDI 时，会包含当前勾选的旋律声部。录制视频时是否录入旋律，在下方“录制视频”里单独选择。</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>选择小节</h2>
+        <div class="seg" id="passSeg">
+          <button data-pass="1" class="on">第一遍</button>
+          <button data-pass="2">第二遍</button>
+        </div>
+      </div>
+      <p class="hint">点击任意小节，从该小节开始播放。5–38 小节会唱两遍，用右上角切换第几遍。</p>
+      <div id="grid" class="grid"></div>
+      <div class="loop-row">
+        <label class="toggle"><input type="checkbox" id="optLoop" /> 循环区间</label>
+        <select id="loopFrom"></select>
+        <span>到</span>
+        <select id="loopTo"></select>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>导出</h2>
+      <div class="export-row">
+        <label><input type="radio" name="range" value="all" checked /> 全曲</label>
+        <label><input type="radio" name="range" value="from" /> 从当前小节到结尾</label>
+        <label><input type="radio" name="range" value="loop" /> 循环区间</label>
+      </div>
+      <p class="hint">导出使用当前的调性、速度、踏板、混响等设置。</p>
+      <div class="export-btns">
+        <button class="btn" id="expWav">导出 WAV</button>
+        <button class="btn" id="expMp3">导出 MP3</button>
+        <button class="btn ghost" id="expMidi">导出 MIDI</button>
+        <a class="btn ghost" id="expPdf" href="jianpu-print.html" target="_blank">简谱总谱 PDF / 打印</a>
+      </div>
+      <div class="export-status" id="expStatus"></div>
+    </section>
+
+    <section class="card rec-card">
+      <div class="card-head">
+        <h2>录制视频 · 加入我的演唱</h2>
+        <span class="hint" id="recSupport"></span>
+      </div>
+      <div class="rec-grid">
+        <div class="rec-controls">
+          <div class="rec-line">
+            <span class="rec-label">画面</span>
+            <div class="seg" id="recView">
+              <button data-v="jianpu" class="on">简谱总谱</button>
+              <button data-v="staff">五线谱</button>
+            </div>
+          </div>
+          <div class="rec-line">
+            <span class="rec-label">输出</span>
+            <div class="seg" id="recKind">
+              <button data-k="video" class="on">视频</button>
+              <button data-k="audio">仅音频</button>
+            </div>
+          </div>
+          <div class="rec-line">
+            <span class="rec-label">范围</span>
+            <label><input type="radio" name="recRange" value="all" checked /> 全曲</label>
+            <label><input type="radio" name="recRange" value="from" /> 从当前位置</label>
+            <label><input type="radio" name="recRange" value="loop" /> 循环区间</label>
+          </div>
+          <label class="toggle"><input type="checkbox" id="recMic" checked /> 用电脑麦克风录下我的声音</label>
+          <div class="mic-box" id="micBox">
+            <div class="rec-line">
+              <span class="rec-label">麦克风</span>
+              <select id="micSelect"><option value="">（点“测试麦克风”后可选择）</option></select>
+              <button class="btn small ghost" id="micTest">测试麦克风</button>
+            </div>
+            <div class="meter"><div id="micMeter"></div></div>
+            <div class="slider-row wide"><span>人声音量</span><input type="range" id="recMicGain" min="0" max="3" step="0.05" value="1.4" /><b id="recMicGainVal">1.4×</b></div>
+            <div class="slider-row wide"><span>对齐补偿</span><input type="range" id="recLatency" min="0" max="400" step="5" value="60" /><b id="recLatencyVal">60 ms</b></div>
+            <p class="hint">请戴耳机演唱，避免伴奏被麦克风重复录入。如果录好的人声总比伴奏慢一点，把“对齐补偿”调大；快了就调小。</p>
+          </div>
+          <div class="slider-row wide"><span>伴奏音量</span><input type="range" id="recAccGain" min="0" max="1.5" step="0.05" value="0.9" /><b id="recAccGainVal">0.9×</b></div>
+          <label class="toggle"><input type="checkbox" id="recMelody" /> 把弹奏的主旋律也录进去</label>
+          <p class="hint" id="recMelodyHint"></p>
+          <label class="toggle"><input type="checkbox" id="recCount" checked /> 开始前预备 4 拍</label>
+          <div class="export-btns">
+            <button class="btn rec" id="recStart">● 开始录制</button>
+            <button class="btn ghost" id="recStop" disabled>■ 停止并保存</button>
+          </div>
+          <div class="export-status" id="recStatus"></div>
+        </div>
+        <div class="rec-preview">
+          <canvas id="recCanvas" width="1920" height="1080"></canvas>
+          <p class="hint">录制时画面即为视频内容（1920×1080）。录制期间请保持此页面在前台。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>空格：播放/暂停 · ← →：上一/下一小节</footer>
+
+  <script src="samples.js"></script>
+  <script src="vendor/lame.min.js"></script>
+  <script src="score.js"></script>
+  <script src="score-map.js"></script>
+  <script src="jianpu-data.js"></script>
+  <script src="jianpu-view.js"></script>
+  <script src="engine.js"></script>
+  <script src="score-images.js"></script>
+  <script src="video.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

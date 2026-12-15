@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>祂名叫耶稣 · 合唱简谱总谱</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    @page { size: A4; margin: 14mm 13mm 16mm; }
+    html, body { background: #fff; }
+    body { margin: 0; padding: 24px 0; }
+    .toolbar { width: 700px; margin: 0 auto 16px; display: flex; gap: 10px; align-items: center; font-size: 13px; color: #8a8178; }
+    .toolbar select { padding: 4px 8px; border-radius: 6px; border: 1px solid #ddd; font-family: inherit; }
+    #sheet { width: 700px; margin: 0 auto; }
+    #sheet .jp-sheet { max-width: none; padding: 0; background: #fff; }
+    #sheet .jp-title { font-size: 26px; letter-spacing: 8px; }
+    #sheet .jp-composer { text-align: right; font-size: 12px; color: #444; margin-top: -4px; }
+    #sheet .jp-meta { justify-content: flex-start; color: #222; font-size: 14px; margin-top: 2px; }
+    #sheet .jp-meta b { color: #111; }
+    #sheet .jp-voice { display: none; }
+    #sheet .jp-notes, #sheet .jm-fix { display: none; }
+    #sheet .jm, #sheet .jm.fixed { background: none; cursor: default; }
+    #sheet .jn::before { display: none; }
+    #sheet .jp-sec-title { color: #111; border-bottom-color: #ccc; }
+    #sheet .jlab { color: #111; }
+    #sheet .jp-piano { color: #444; border-color: #bbb; cursor: default; }
+    #sheet .jp-piano-tag { background: #444; }
+    #sheet .jd { font-size: 20px; }
+    #sheet .jl { font-size: 14px; color: #111; }
+    .jp-row { break-inside: avoid; page-break-inside: avoid; }
+    .jp-sec-title, .jp-head { break-after: avoid; page-break-after: avoid; }
+    @media print {
+      body { padding: 0; }
+      .toolbar { display: none; }
+      #sheet { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>调号</span>
+    <select id="key"></select>
+    <button class="btn small" onclick="window.print()">打印 / 存为 PDF</button>
+    <span>（在打印窗口中选择“存储为 PDF”）</span>
+  </div>
+  <div id="sheet"></div>
+  <script src="jianpu-data.js"></script>
+  <script src="jianpu-view.js"></script>
+  <script>
+    (function () {
+      const KEYS = ['E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B', 'C', 'D♭', 'D', 'E♭'];
+      const params = new URLSearchParams(location.search);
+      const key = KEYS.includes(params.get('key')) ? params.get('key') : 'B♭';
+      const sel = document.getElementById('key');
+      KEYS.forEach((k) => {
+        const o = document.createElement('option');
+        o.value = k; o.textContent = '1=' + k + (k === 'B♭' ? '（原调）' : '');
+        if (k === key) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.onchange = () => { location.search = '?key=' + encodeURIComponent(sel.value); };
+      const view = JianpuView.create(document.getElementById('sheet'), window.JIANPU, { onSeek() {}, follow: () => false });
+      view.setMeta(key, 120);
+      const head = document.querySelector('#sheet .jp-head');
+      const comp = document.createElement('div');
+      comp.className = 'jp-composer';
+      comp.textContent = 'Michael Anderson 曲';
+      head.appendChild(comp);
+      document.title = '祂名叫耶稣_合唱简谱总谱_1=' + key;
+      window.__ready = true;
+    })();
+  </script>
+</body>
+</html>
