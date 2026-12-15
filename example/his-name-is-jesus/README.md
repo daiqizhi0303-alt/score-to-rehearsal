@@ -4,6 +4,7 @@
 
 ## 怎么打开
 
+- **在线（推荐）**：<https://daiqizhi0303-alt.github.io/score-to-rehearsal/example/his-name-is-jesus/piano-app/>，不用下载。
 - **macOS**：下载整个文件夹，双击 `祂名叫耶稣伴奏.app`，会用 Safari 打开网页。第一次打开如果被系统拦截，右键选“打开”。
 - **任何系统**：直接用浏览器打开 `piano-app/index.html`。推荐用 Safari 或 Chrome，不需要联网。
 

@@ -14,7 +14,9 @@
 
 本手册以示例项目《祂名叫耶稣 His Name Is Jesus》（降 B 大调，4/4，♩=120，49 小节，钢琴 + SATB 合唱）为例，记录了从拿到谱子到交付的全部步骤，以及过程中踩过的坑。之后做任何一首歌，都可以照着这份手册走一遍。
 
-**完整示例**：[`example/his-name-is-jesus/`](example/his-name-is-jesus/) ——下载后双击启动器或打开 `piano-app/index.html` 即可使用。
+**在线试用**：[打开《祂名叫耶稣》排练网站](https://daiqizhi0303-alt.github.io/score-to-rehearsal/example/his-name-is-jesus/piano-app/) ——不用下载，浏览器直接用（电脑、手机都可以）。
+
+**完整示例**：[`example/his-name-is-jesus/`](example/his-name-is-jesus/) ——下载后双击启动器或打开 `piano-app/index.html`，离线也能用。
 
 > **版权提示**：示例歌曲的词曲版权归原作者及其版权方所有，示例中的谱面、转写和歌词仅用于演示制作方法和合唱团内部排练参考。自己制作其他歌曲时，请注意所用乐谱的版权。
 
@@ -359,6 +361,10 @@ osacompile -o "歌名伴奏.app" launcher.applescript
 ├── 歌名_钢琴伴奏_全曲_120bpm.mp3
 └── 歌名_钢琴伴奏_全曲_120bpm.mid
 ```
+
+### 在线发布（可选）
+
+整个网站是纯静态文件，可以直接用 GitHub Pages 免费托管：仓库设置里打开 Pages（来源选 main 分支根目录），一两分钟后就能通过 `https://用户名.github.io/仓库名/…/piano-app/` 访问。HTTPS 下麦克风录制、视频录制都能正常使用。
 
 ---
 
