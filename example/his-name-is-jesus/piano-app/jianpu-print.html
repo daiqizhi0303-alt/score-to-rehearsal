@@ -28,10 +28,26 @@
     #sheet .jl { font-size: 14px; color: #111; }
     .jp-row { break-inside: avoid; page-break-inside: avoid; }
     .jp-sec-title, .jp-head { break-after: avoid; page-break-after: avoid; }
+    /* 紧凑排版：整页按 A4 两页设计 */
+    .toolbar, #sheet { width: 860px; }
+    #sheet .jp-head { margin-bottom: 0; }
+    #sheet .jp-title { font-size: 28px; }
+    #sheet .jp-sec { margin-top: 4px; }
+    #sheet .jp-sec-title { font-size: 14px; padding-bottom: 1px; margin-bottom: 0; }
+    #sheet .jp-sec-note { font-size: 13px; }
+    #sheet .jp-piano { margin: 4px 0; padding: 3px 12px; font-size: 14px; }
+    #sheet .jp-row + .jp-row { margin-top: 2px; padding-top: 2px; }
+    #sheet .jm { padding: 11px 0 0; }
+    #sheet .jpart { height: 53px; }
+    #sheet .jpart.has-lyr { height: 70px; }
+    #sheet .jlab { height: 53px; }
+    #sheet .jlab.has-lyr { height: 70px; }
+    #sheet .jl { top: 49px; font-size: 16px; }
+    #sheet .jd { font-size: 22px; }
     @media print {
       body { padding: 0; }
       .toolbar { display: none; }
-      #sheet { width: auto; }
+      #sheet { width: 860px; zoom: 0.808; }
     }
   </style>
 </head>
@@ -58,7 +74,10 @@
         sel.appendChild(o);
       });
       sel.onchange = () => { location.search = '?key=' + encodeURIComponent(sel.value); };
-      const view = JianpuView.create(document.getElementById('sheet'), window.JIANPU, { onSeek() {}, follow: () => false });
+      const view = JianpuView.create(document.getElementById('sheet'), window.JIANPU, {
+        onSeek() {}, follow: () => false,
+        perRow: (s) => (s.to - s.from === 4 && s.to === 49 ? 5 : 0),
+      });
       view.setMeta(key, 120);
       const head = document.querySelector('#sheet .jp-head');
       const comp = document.createElement('div');

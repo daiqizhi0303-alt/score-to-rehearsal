@@ -157,7 +157,8 @@
         sec.appendChild(title);
         if (s.piano) sec.appendChild(pianoBox(s.piano, s.label));
         if (s.from) {
-          for (let a = s.from; a <= s.to; a += PER_ROW) {
+          const per = (hooks.perRow && hooks.perRow(s)) || PER_ROW;
+          for (let a = s.from; a <= s.to; a += per) {
             const row = el('div', 'jp-row');
             if (parts.length > 1) {
               const lab = el('div', 'jp-labels');
@@ -165,7 +166,11 @@
               row.appendChild(lab);
             }
             const ms = el('div', 'jp-ms');
-            for (let n = a; n < Math.min(a + PER_ROW, s.to + 1); n++) ms.appendChild(buildMeasure(n, parts));
+            for (let n = a; n < Math.min(a + per, s.to + 1); n++) {
+              const jm = buildMeasure(n, parts);
+              if (per !== PER_ROW) jm.style.flexBasis = (100 / per) + '%';
+              ms.appendChild(jm);
+            }
             row.appendChild(ms);
             sec.appendChild(row);
           }
